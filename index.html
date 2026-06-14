@@ -344,6 +344,163 @@
     font-weight: 450;
   }
 
+  /* ── GALLERY ── */
+  .gallery {
+    background: var(--deep-black);
+    padding: 100px 24px;
+  }
+
+  .gallery-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .gallery-inner .section-title { color: #fff; }
+  .gallery-inner .section-eyebrow { color: var(--gold); }
+
+  .slideshow {
+    position: relative;
+    margin-top: 56px;
+    user-select: none;
+  }
+
+  .slide-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #0D0A07;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide.active { opacity: 1; }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Arrow buttons */
+  .slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(26,20,16,0.75);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 1.4rem;
+    line-height: 1;
+    backdrop-filter: blur(4px);
+  }
+
+  .slide-btn:hover {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+  }
+
+  .slide-btn:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .slide-btn.prev { left: 16px; }
+  .slide-btn.next { right: 16px; }
+
+  /* Dots */
+  .slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.25);
+    border: 1px solid rgba(201,168,76,0.4);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.25);
+  }
+
+  /* Counter */
+  .slide-counter {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.5);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+  }
+
+  /* Thumbnail strip */
+  .thumb-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dark) transparent;
+  }
+
+  .thumb-strip::-webkit-scrollbar { height: 3px; }
+  .thumb-strip::-webkit-scrollbar-track { background: transparent; }
+  .thumb-strip::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+  .thumb {
+    flex: 0 0 72px;
+    height: 54px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+    opacity: 0.5;
+    transition: opacity 0.25s, border-color 0.25s;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumb.active {
+    border-color: var(--gold);
+    opacity: 1;
+  }
+
+  .thumb:hover { opacity: 0.8; }
+
   /* ── CONTACT ── */
   .contact {
     background: var(--cream);
@@ -489,6 +646,10 @@
     .btn { width: 260px; justify-content: center; }
     .cards { grid-template-columns: 1fr; }
     .contact-cards { grid-template-columns: 1fr; }
+    .slide-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+    .slide-btn.prev { left: 8px; }
+    .slide-btn.next { right: 8px; }
+    .thumb { flex: 0 0 56px; height: 42px; }
   }
 </style>
 </head>
@@ -509,7 +670,6 @@
     <a href="https://www.instagram.com/kaligrafivestenciltablo" target="_blank" class="btn btn-outline">📷 Instagram</a>
   </div>
 
-  <!-- Decorative SVG brush stroke -->
   <svg class="hero-brush" viewBox="0 0 200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M120 20 C160 80, 40 160, 100 240 C160 320, 60 380, 100 480" stroke="#C9A84C" stroke-width="28" stroke-linecap="round" opacity="0.6"/>
     <path d="M80 40 C110 100, 60 180, 90 260 C120 340, 70 400, 95 470" stroke="#E2C06A" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
@@ -605,6 +765,61 @@
   </div>
 </section>
 
+<!-- ── GALLERY DIVIDER ── -->
+<div class="brush-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path d="M0,0 L1440,0 L1440,40 Q1080,60 720,40 Q360,20 0,40 Z" fill="#1A1410"/>
+  </svg>
+</div>
+
+<!-- ── GALLERY ── -->
+<section class="gallery" id="galerie">
+  <div class="gallery-inner">
+    <p class="section-eyebrow reveal">Einblicke</p>
+    <h2 class="section-title reveal">Ausgewählte <em style="color:var(--gold)">Kunstwerke</em></h2>
+
+    <div class="slideshow reveal">
+      <!-- Main slide area -->
+      <div class="slide-track" id="slideTrack">
+        <button class="slide-btn prev" id="prevBtn" aria-label="Vorheriges Bild">&#8592;</button>
+        <button class="slide-btn next" id="nextBtn" aria-label="Nächstes Bild">&#8594;</button>
+
+        <div class="slide active" data-index="0"><img src="bild1.jpeg" alt="Kunstwerk 1" loading="lazy"></div>
+        <div class="slide" data-index="1"><img src="bild2.jpeg" alt="Kunstwerk 2" loading="lazy"></div>
+        <div class="slide" data-index="2"><img src="bild3.jpeg" alt="Kunstwerk 3" loading="lazy"></div>
+        <div class="slide" data-index="3"><img src="bild4.jpeg" alt="Kunstwerk 4" loading="lazy"></div>
+        <div class="slide" data-index="4"><img src="bild5.jpeg" alt="Kunstwerk 5" loading="lazy"></div>
+        <div class="slide" data-index="5"><img src="bild6.jpeg" alt="Kunstwerk 6" loading="lazy"></div>
+        <div class="slide" data-index="6"><img src="bild7.jpeg" alt="Kunstwerk 7" loading="lazy"></div>
+        <div class="slide" data-index="7"><img src="bild8.jpeg" alt="Kunstwerk 8" loading="lazy"></div>
+        <div class="slide" data-index="8"><img src="bild9.jpeg" alt="Kunstwerk 9" loading="lazy"></div>
+        <div class="slide" data-index="9"><img src="bild10.jpeg" alt="Kunstwerk 10" loading="lazy"></div>
+        <div class="slide" data-index="10"><img src="bild11.jpeg" alt="Kunstwerk 11" loading="lazy"></div>
+        <div class="slide" data-index="11"><img src="bild12.jpeg" alt="Kunstwerk 12" loading="lazy"></div>
+        <div class="slide" data-index="12"><img src="bild13.jpeg" alt="Kunstwerk 13" loading="lazy"></div>
+        <div class="slide" data-index="13"><img src="bild14.jpeg" alt="Kunstwerk 14" loading="lazy"></div>
+        <div class="slide" data-index="14"><img src="bild15.jpeg" alt="Kunstwerk 15" loading="lazy"></div>
+      </div>
+
+      <!-- Counter -->
+      <p class="slide-counter"><span id="currentNum">1</span> / 15</p>
+
+      <!-- Dots -->
+      <div class="slide-dots" id="slideDots"></div>
+
+      <!-- Thumbnail strip -->
+      <div class="thumb-strip" id="thumbStrip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY TO CONTACT DIVIDER ── -->
+<div class="brush-divider" style="background: #1A1410;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path d="M0,60 L1440,60 L1440,20 Q1080,0 720,20 Q360,40 0,20 Z" fill="#F5EDD6"/>
+  </svg>
+</div>
+
 <!-- ── CONTACT ── -->
 <section class="contact" id="kontakt">
   <div class="contact-inner">
@@ -644,25 +859,96 @@
 <footer>
   <p class="footer-name">Duygu Sarsilmaz</p>
   <p class="footer-text">Kaligrafi Yazı &amp; Stencil Tablo Sanatı</p>
-  <p class="footer-text">Impresssum</p>
+  <p class="footer-text">Impressum</p>
 </footer>
 
 <script>
-  // Scroll reveal — animiert bei jedem Ein- UND Ausblenden (hoch & runter)
+  // ── SCROLL REVEAL ──
   const reveals = document.querySelectorAll('.reveal');
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
       } else {
-        // Klasse entfernen → Animation spielt erneut beim nächsten Einblenden
         entry.target.classList.remove('visible');
       }
     });
   }, { threshold: 0.12 });
-
   reveals.forEach(el => observer.observe(el));
+
+  // ── SLIDESHOW ──
+  const TOTAL = 15;
+  let current = 0;
+  let autoTimer = null;
+
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('slideDots');
+  const thumbContainer = document.getElementById('thumbStrip');
+  const currentNum = document.getElementById('currentNum');
+
+  // Build dots
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Bild ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  // Build thumbnails
+  for (let i = 0; i < TOTAL; i++) {
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb' + (i === 0 ? ' active' : '');
+    thumb.innerHTML = '<img src="bild' + (i + 1) + '.jpeg" alt="Vorschau ' + (i + 1) + '" loading="lazy">';
+    thumb.addEventListener('click', () => goTo(i));
+    thumbContainer.appendChild(thumb);
+  }
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    thumbContainer.children[current].classList.remove('active');
+
+    current = (index + TOTAL) % TOTAL;
+
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    thumbContainer.children[current].classList.add('active');
+    currentNum.textContent = current + 1;
+
+    // Scroll thumbnail into view
+    thumbContainer.children[current].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+    resetAuto();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  const track = document.getElementById('slideTrack');
+  track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+  });
+
+  // Auto-advance every 5 seconds
+  function startAuto() {
+    autoTimer = setInterval(() => goTo(current + 1), 5000);
+  }
+  function resetAuto() {
+    clearInterval(autoTimer);
+    startAuto();
+  }
+  startAuto();
 </script>
 </body>
 </html>
